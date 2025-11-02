@@ -89,6 +89,14 @@ export default [
             handleChange: () => updateLangsWhenChangeTranslationApi()
           },
           {
+            id: "translationApi",
+            title: "libreTranslateApiLabel",
+            captions: ["libreTranslateApiCaptionLabel"],
+            type: "radio",
+            value: "libretranslate",
+            handleChange: () => updateLangsWhenChangeTranslationApi()
+          },
+          {
             id: "deeplPlan",
             title: "deeplPlanLabel",
             captions: ["deeplPlanCaptionLabel"],
@@ -115,6 +123,25 @@ export default [
             default: "",
             placeholder: "00000000-0000-0000-0000-00000000000000:fx",
             shouldShow: () => (getSettings("translationApi") === "deepl"),
+          },
+          {
+            id: "libreTranslateUrl",
+            title: "libreTranslateUrlLabel",
+            captions: ["libreTranslateUrlCaptionLabel"],
+            type: "text",
+            default: "https://libretranslate.com",
+            placeholder: "https://libretranslate.com",
+            shouldShow: () => (getSettings("translationApi") === "libretranslate"),
+            hr: true
+          },
+          {
+            id: "libreTranslateApiKey",
+            title: "libreTranslateApiKeyLabel",
+            captions: ["libreTranslateApiKeyCaptionLabel"],
+            type: "text",
+            default: "",
+            placeholder: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            shouldShow: () => (getSettings("translationApi") === "libretranslate"),
           }
         ]
       },

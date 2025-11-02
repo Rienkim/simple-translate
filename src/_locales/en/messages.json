@@ -3,7 +3,7 @@
     "message": "Simple Translate"
   },
   "extDescription": {
-    "message": "Quickly translate selected or typed text on web pages. Supports Google Translate and DeepL API."
+    "message": "Quickly translate selected or typed text on web pages. Supports Google Translate, DeepL API, and LibreTranslate API."
   },
   "donateWithPaypalLabel": {
     "message": "Donate with PayPal"
@@ -88,6 +88,27 @@
   },
   "deeplAuthKeyCaptionLabel": {
     "message": "Enter the authentication key for the DeepL API."
+  },
+  "libreTranslateApiLabel": {
+    "message": "LibreTranslate API"
+  },
+  "libreTranslateApiCaptionLabel": {
+    "message": "Use LibreTranslate API. You can use the official instance or host your own."
+  },
+  "libreTranslateUrlLabel": {
+    "message": "LibreTranslate server URL"
+  },
+  "libreTranslateUrlCaptionLabel": {
+    "message": "Enter the URL of the LibreTranslate server. Default is the official instance at https://libretranslate.com"
+  },
+  "libreTranslateApiKeyLabel": {
+    "message": "API key (optional)"
+  },
+  "libreTranslateApiKeyCaptionLabel": {
+    "message": "Enter the API key if required by your LibreTranslate server. The official instance requires an API key."
+  },
+  "libreTranslateAuthError": {
+    "message": "Error: Authentication failed. Please check your API key."
   },
   "targetLangCaptionLabel": {
     "message": "Select the default target language."

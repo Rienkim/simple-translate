@@ -100,6 +100,62 @@ const sendRequestToDeepL = async (word, sourceLang, targetLang) => {
   return resultData;
 };
 
+const sendRequestToLibreTranslate = async (word, sourceLang, targetLang) => {
+  let params = new URLSearchParams();
+  const apiKey = getSettings("libreTranslateApiKey");
+  const url = getSettings("libreTranslateUrl") || "https://libretranslate.com";
+
+  params.append("q", word);
+  params.append("source", sourceLang);
+  params.append("target", targetLang);
+  if (apiKey) {
+    params.append("api_key", apiKey);
+  }
+
+  const response = await fetch(`${url}/translate`, {
+    method: "POST",
+    body: params,
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    }
+  }).catch(e => ({ status: 0, statusText: '' }));
+
+  const resultData = {
+    resultText: "",
+    candidateText: "",
+    sourceLanguage: "",
+    percentage: 0,
+    isError: false,
+    errorMessage: ""
+  };
+
+  if (response.status !== 200) {
+    resultData.isError = true;
+
+    if (response.status === 0) resultData.errorMessage = browser.i18n.getMessage("networkError");
+    else if (response.status === 403) resultData.errorMessage = browser.i18n.getMessage("libreTranslateAuthError");
+    else if (response.status === 429) resultData.errorMessage = browser.i18n.getMessage("unavailableError");
+    else resultData.errorMessage = `${browser.i18n.getMessage("unknownError")} [${response.status} ${response.statusText}]`;
+
+    log.error(logDir, "sendRequestToLibreTranslate()", response);
+    return resultData;
+  }
+
+  const result = await response.json();
+
+  resultData.resultText = result.translatedText;
+  if (result.detectedLanguage) {
+    resultData.sourceLanguage = result.detectedLanguage.language;
+    resultData.percentage = result.detectedLanguage.confidence;
+  } else {
+    resultData.sourceLanguage = sourceLang;
+    resultData.percentage = 1;
+  }
+
+  log.log(logDir, "sendRequestToLibreTranslate()", resultData);
+  return resultData;
+};
+
 
 export default async (sourceWord, sourceLang = "auto", targetLang) => {
   log.log(logDir, "tranlate()", sourceWord, targetLang);
@@ -118,9 +174,15 @@ export default async (sourceWord, sourceLang = "auto", targetLang) => {
   const cachedResult = await getHistory(sourceWord, sourceLang, targetLang, translationApi);
   if (cachedResult) return cachedResult;
 
-  const result = translationApi === "google" ?
-    await sendRequestToGoogle(sourceWord, sourceLang, targetLang) :
-    await sendRequestToDeepL(sourceWord, sourceLang, targetLang);
+  let result;
+  if (translationApi === "google") {
+    result = await sendRequestToGoogle(sourceWord, sourceLang, targetLang);
+  } else if (translationApi === "deepl") {
+    result = await sendRequestToDeepL(sourceWord, sourceLang, targetLang);
+  } else if (translationApi === "libretranslate") {
+    result = await sendRequestToLibreTranslate(sourceWord, sourceLang, targetLang);
+  }
+
   setHistory(sourceWord, sourceLang, targetLang, translationApi, result);
   return result;
 };
